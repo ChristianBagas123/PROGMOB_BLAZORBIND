@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="img\bike.svg" />
+    <Content Include="img\icon-512.png" />
+    <Content Include="img\logo.svg" />
+    <Content Include="img\pizza-slice.svg" />
+    <Content Include="img\pizzas\bacon.jpg" />
+    <Content Include="img\pizzas\brit.jpg" />
+    <Content Include="img\pizzas\cheese.jpg" />
+    <Content Include="img\pizzas\margherita.jpg" />
+    <Content Include="img\pizzas\meaty.jpg" />
+    <Content Include="img\pizzas\mushroom.jpg" />
+    <Content Include="img\pizzas\pepperoni.jpg" />
+    <Content Include="img\pizzas\salad.jpg" />
+    <Content Include="img\user.svg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="9.0.5" />
+  </ItemGroup>
+
+</Project>

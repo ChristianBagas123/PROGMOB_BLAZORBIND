@@ -1,0 +1,46 @@
+﻿@page "/"
+@using BlazingPizza.Shared.Models
+@using BlazingPizza.Shared.Services
+@using System.Net.Http.Json
+@inject IFormFactor FormFactor
+@inject HttpClient Http
+
+<div class="main">
+    <h1>Blazing Pizzas</h1>
+    <ul class="pizza-cards">
+        @if (specials != null)
+        {
+            @foreach (var special in specials)
+            {
+                <li style="background-image: url('@special.ImageUrl')">
+                    <div class="pizza-info">
+                        <span class="title">@special.Name</span>
+                        @special.Description
+                        <span class="price">@special.GetFormattedBasePrice()</span>
+                    </div>
+                </li>
+            }
+        }
+    </ul>
+</div>
+
+@code {
+    List<PizzaSpecial> specials = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var result = await Http.GetFromJsonAsync<List<PizzaSpecial>>("https://localhost:7152/api/Specials");
+            if (result != null)
+            {
+                specials = result;
+            }
+        }
+        catch
+        {
+            // Failed to load from API; keep empty list or handle logging as needed.
+            specials = new List<PizzaSpecial>();
+        }
+    }
+}
